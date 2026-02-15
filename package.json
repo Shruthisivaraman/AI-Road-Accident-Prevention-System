@@ -1,0 +1,28 @@
+{
+  "name": "road-accident-prevention-system",
+  "version": "1.0.0",
+  "description": "AI-Powered Real-Time Road Accident Risk Prediction and Preventive Alert System",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
+  "keywords": [
+    "accident-prevention",
+    "traffic-safety",
+    "real-time-alerts",
+    "ai-prediction"
+  ],
+  "author": "Traffic Safety Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "body-parser": "^1.20.2"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.20"
+  }
+}

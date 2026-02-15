@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Road Accident Prevention System - Live Traffic Monitor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar navbar-dark bg-dark navbar-expand-lg sticky-top shadow">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-traffic-light me-2"></i>
+                AI Road Accident Prevention System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#dashboard">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#alerts">Alerts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reports">Reports</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero-section bg-gradient py-5 text-black-100">
+        <div class="container">
+            <div class="text-center">
+                <h1 class="display-50 fw-bold black-100">
+                    <i class="fas fa-robot me-3"></i>Real-Time Accident Risk Prediction
+                </h1>
+                <p class="lead mt-100">
+                    🚨 Smart AI-based traffic safety monitoring with preventive alerts
+                </p>
+                <p class="text-black-100">
+                    <i class="fas fa-shield-alt"></i> Detecting vehicle speeds | Predicting risks | Saving lives
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN DASHBOARD ==================== -->
+    <div class="container-fluid py-4">
+        <div class="container">
+            <!-- ========== STATISTICS CARDS ========== -->
+            <div class="row mb-4">
+                <div class="col-md-3 mb-3">
+                    <div class="stat-card bg-info text-white rounded p-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-white-50">Total Vehicles</h6>
+                                <h3 id="totalVehicles">0</h3>
+                            </div>
+                            <i class="fas fa-car fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <div class="stat-card bg-warning text-white rounded p-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-white-50">Moderate Risk</h6>
+                                <h3 id="moderateRisk">0</h3>
+                            </div>
+                            <i class="fas fa-exclamation-triangle fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <div class="stat-card bg-danger text-white rounded p-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-white-50">High Risk / Alerts</h6>
+                                <h3 id="highRisk">0</h3>
+                            </div>
+                            <i class="fas fa-exclamation-circle fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <div class="stat-card bg-success text-white rounded p-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-white-50">Safe Percentage</h6>
+                                <h3 id="safePercentage">0%</h3>
+                            </div>
+                            <i class="fas fa-check-circle fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== LIVE SPEED MONITOR ========== -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-lg">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="fas fa-gauge-high me-2"></i>Live Speed Monitor</h5>
+                        </div>
+                        <div class="card-body text-center py-5">
+                            <div class="speed-display mb-4">
+                                <div class="speed-value" id="speedValue">0</div>
+                                <div class="speed-unit">KM/H</div>
+                            </div>
+
+                            <div class="risk-indicator mb-4">
+                                <span class="badge badge-safe" id="riskBadge">Safe</span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Vehicle ID:</label>
+                                <input type="text" id="vehicleId" class="form-control" placeholder="e.g., VH001" value="VH001">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Enter Speed (0-200 km/h):</label>
+                                <div class="input-group">
+                                    <input type="range" id="speedSlider" class="form-range" min="0" max="200" value="0">
+                                </div>
+                                <small class="text-muted d-block mt-2" id="speedInfo">Move slider to simulate vehicle speed</small>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Alert Message:</label>
+                                <div id="alertMessage" class="alert alert-info mb-0">
+                                    ✅ Vehicle moving at safe speed
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-success btn-lg" id="sendDataBtn">
+                                    <i class="fas fa-send me-2"></i>Send Speed Data to Server
+                                </button>
+                                <button class="btn btn-primary btn-lg" id="simulateBtn">
+                                    <i class="fas fa-play me-2"></i>Start Auto-Simulation
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== AVERAGE SPEED STATS ========== -->
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-lg">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Speed Statistics</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-4">
+                                <h6 class="text-muted">Average Speed</h6>
+                                <h3 class="text-primary">
+                                    <span id="avgSpeed">0</span> km/h
+                                </h3>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-6">
+                                    <h6 class="text-muted">Max Speed</h6>
+                                    <h4 class="text-danger">
+                                        <span id="maxSpeed">0</span> km/h
+                                    </h4>
+                                </div>
+                                <div class="col-6">
+                                    <h6 class="text-muted">Min Speed</h6>
+                                    <h4 class="text-success">
+                                        <span id="minSpeed">0</span> km/h
+                                    </h4>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <h6 class="fw-bold mb-3">Speed Threshold Rules:</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <span class="badge bg-success">Safe</span>
+                                    <span class="ms-2">0 - 40 km/h</span>
+                                </li>
+                                <li class="mb-2">
+                                    <span class="badge bg-warning">Moderate</span>
+                                    <span class="ms-2">40 - 60 km/h</span>
+                                </li>
+                                <li class="mb-2">
+                                    <span class="badge bg-danger">High Risk</span>
+                                    <span class="ms-2">Above 60 km/h</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== RECENT ALERTS CARDS ========== -->
+            <div id="alerts" class="row mb-4">
+                <div class="col-12">
+                    <div class="card border-0 shadow-lg">
+                        <div class="card-header bg-danger text-white">
+                            <h5 class="mb-0">
+                                <i class="fas fa-bell me-2"></i>Recent Alerts
+                                <span class="badge bg-light text-danger ms-2" id="alertCount">0</span>
+                            </h5>
+                        </div>
+                        <div class="card-body" id="alertsContainer" style="max-height: 500px; overflow-y: auto;">
+                            <div id="alertsTable">
+                                <div class="text-center text-muted py-4">
+                                    <i class="fas fa-inbox"></i> No alerts yet
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== VEHICLE HISTORY TABLE ========== -->
+            <div id="reports" class="row mb-4">
+                <div class="col-12">
+                    <div class="card border-0 shadow-lg">
+                        <div class="card-header bg-secondary text-white">
+                            <h5 class="mb-0">
+                                <i class="fas fa-history me-2"></i>Vehicle History
+                                <span class="badge bg-light text-dark ms-2" id="historyCount">0</span>
+                            </h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-sm table-hover mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Vehicle ID</th>
+                                            <th>Speed</th>
+                                            <th>Risk Level</th>
+                                            <th>Alert Status</th>
+                                            <th>Timestamp</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="historyTable">
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-4">
+                                                <i class="fas fa-database"></i> No history yet
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ALERT MODAL ==================== -->
+    <div class="modal fade" id="alertModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-exclamation-triangle me-2"></i>HIGH SPEED ALERT
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center py-5">
+                    <div class="alert-animation">
+                        <i class="fas fa-exclamation-circle text-danger mb-3" style="font-size: 5rem;"></i>
+                    </div>
+                    <h4 id="alertModalMessage">Warning: Speed Limit Exceeded!</h4>
+                    <p class="text-muted mt-3" id="alertModalDetails"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Acknowledge</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>AI Road Accident Prevention System</h6>
+                    <p class="text-white-50 small">Real-time accident risk prediction with preventive alerts</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-white-50 small mb-0">
+                        <i class="fas fa-server me-1"></i>Server Status: <span id="serverStatus" class="text-success">Connected</span>
+                    </p>
+                    <p class="text-white-50 small">
+                        <i class="fas fa-database me-1"></i>Last Update: <span id="lastUpdate">-</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap & Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
